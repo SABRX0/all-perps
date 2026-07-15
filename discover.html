@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Perps — Discover (live)</title>
+<style>
+  :root{
+    --bg:#07080c;--bg2:#0b0d13;--card:#0f1118;--card2:#141722;--glass:rgba(255,255,255,.035);
+    --line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.045);
+    --txt:#f5f6fb;--dim:#9498ab;--dimmer:#5e6276;
+    --green:#25e08b;--greensoft:rgba(37,224,139,.13);--red:#ff4d6d;--redsoft:rgba(255,77,109,.13);
+    --violet:#7b6cff;--violetsoft:rgba(123,108,255,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  body{background:#04050a;font-family:-apple-system,"SF Pro Display","Segoe UI",Inter,system-ui,sans-serif;color:var(--txt);padding:26px 18px 60px}
+  .frame{max-width:1240px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.05);background:var(--bg)}
+  .chrome{display:flex;align-items:center;gap:14px;padding:11px 16px;background:#0e1016;border-bottom:1px solid var(--line2)}
+  .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+  .url{flex:1;background:#191c24;border-radius:8px;padding:6px 13px;color:var(--dim);font-size:12px;text-align:center;max-width:420px;margin:0 auto}.url b{color:var(--txt);font-weight:600}
+  .nav{display:flex;align-items:center;gap:24px;padding:14px 22px;background:var(--bg2);border-bottom:1px solid var(--line2)}
+  .logo{font-weight:800;font-size:17px;letter-spacing:-.4px}.logo .z{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+  .navlinks{display:flex;gap:4px}.navlinks a{color:var(--dim);font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:9px;cursor:pointer}.navlinks a.on{color:var(--txt);background:var(--glass)}
+  .navsearch{flex:1;max-width:360px;margin:0 auto;display:flex;align-items:center;gap:9px;background:var(--glass);border:1px solid var(--line);border-radius:11px;padding:9px 13px}
+  .navsearch input{background:none;border:none;outline:none;color:var(--txt);font-size:13px;width:100%;font-family:inherit}.navsearch input::placeholder{color:var(--dimmer)}
+  .navright{display:flex;align-items:center;gap:12px}.bal{color:var(--dim);font-size:13px}.bal b{color:var(--txt);font-variant-numeric:tabular-nums}
+  .deposit{background:linear-gradient(180deg,#8b7dff,#6d5cf5);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;box-shadow:0 8px 20px -8px rgba(123,108,255,.6)}
+  .pfp{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,#7b6cff,#25e08b,#ff4d6d,#7b6cff);padding:1.5px}.pfp i{display:block;width:100%;height:100%;border-radius:50%;background:#0b0c11}
+  .page{padding:22px 24px}
+  .heroband{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);padding:20px 22px;margin-bottom:20px;background:linear-gradient(120deg,rgba(255,77,109,.20),rgba(15,17,24,.3) 45%,rgba(123,108,255,.14)),var(--card);min-height:96px}
+  .hb-badge{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--red);background:var(--redsoft);padding:4px 9px;border-radius:6px;display:inline-block;margin-bottom:10px}
+  .hb-main{display:flex;align-items:center;gap:13px}
+  .tic{border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:900;color:#08090d;box-shadow:inset 0 -6px 12px rgba(0,0,0,.25)}
+  .hb-nm{font-size:22px;font-weight:800;letter-spacing:-.4px}.hb-sub{color:var(--dim);font-size:12.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .hb-right{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .hb-chg{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}.hb-chg small{display:block;font-size:11px;color:var(--dim);font-weight:600}
+  .hb-chart{width:220px;height:56px}
+  .hb-btns{display:flex;gap:9px}.hb-btns button{border:none;border-radius:11px;padding:11px 22px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+  .b-short{background:linear-gradient(180deg,#ff5c7a,#e8324f);color:#fff}.b-long{background:var(--greensoft);color:var(--green);border:1px solid rgba(37,224,139,.28)}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .filters{display:flex;gap:7px}.filters div{padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:700;color:var(--dim);background:var(--glass);border:1px solid var(--line2);cursor:pointer}
+  .filters div.on{color:#0a0b0f;background:linear-gradient(180deg,#fff,#e9eaf2);border-color:transparent}
+  .status{display:flex;align-items:center;gap:8px;color:var(--dimmer);font-size:12px;font-weight:600}
+  .live{display:inline-flex;align-items:center;gap:6px;color:var(--green)}.live .d{width:7px;height:7px;border-radius:50%;background:var(--green);animation:bl 1.4s infinite}
+  @keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  thead th{text-align:left;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--dimmer);font-weight:700;padding:12px 16px;cursor:pointer;user-select:none;white-space:nowrap}
+  thead th.r{text-align:right}thead th:hover{color:var(--dim)}thead th .ar{opacity:.4;font-size:9px}
+  tbody td{padding:12px 16px;border-top:1px solid var(--line2);vertical-align:middle}
+  tbody tr{cursor:pointer}tbody tr:hover{background:var(--glass)}
+  .mkt{display:flex;align-items:center;gap:11px}.mkt .nm{font-weight:800;font-size:13.5px}
+  .tag{font-size:8.5px;font-weight:800;letter-spacing:.4px;padding:2px 5px;border-radius:4px;margin-left:5px;vertical-align:middle}
+  .tag.new{background:var(--greensoft);color:var(--green)}.tag.hot{background:var(--redsoft);color:var(--red)}
+  .mkt .oi{color:var(--dimmer);font-size:10.5px;margin-top:1px;font-variant-numeric:tabular-nums}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+  .chg{font-weight:800;font-variant-numeric:tabular-nums}.pos{color:var(--green)}.neg{color:var(--red)}
+  .heat{display:inline-block;width:46px;height:6px;border-radius:4px;background:var(--glass);overflow:hidden;vertical-align:middle}.heat i{display:block;height:100%;background:linear-gradient(90deg,#f7b733,#ff4d6d)}
+  .tspark{width:88px;height:28px;margin-left:auto}.tspark svg{width:100%;height:100%;display:block}
+  .tactions{display:flex;gap:7px;justify-content:flex-end}
+  .act{border:none;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;transition:transform .08s}.act:active{transform:scale(.94)}
+  .act.l{background:var(--greensoft);color:var(--green)}.act.s{background:var(--redsoft);color:var(--red)}
+  .empty{padding:34px;text-align:center;color:var(--dimmer);font-size:13px}
+  .side{display:flex;flex-direction:column;gap:16px}
+  .ph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line2)}.ph h3{font-size:13.5px;font-weight:800}.ph .sub{font-size:10.5px;color:var(--dimmer);font-weight:600}
+  .balcard{background:linear-gradient(150deg,var(--violetsoft),rgba(15,17,24,.2)),var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 17px}
+  .balcard .lab{color:var(--dim);font-size:12px}.balcard .big{font-size:25px;font-weight:800;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+  .balcard .row2{display:flex;gap:9px}.balcard button{flex:1;border:none;border-radius:10px;padding:10px;font-weight:800;font-size:12.5px;font-family:inherit;cursor:pointer}
+  .balcard .dep{background:linear-gradient(180deg,#8b7dff,#6d5cf5);color:#fff}.balcard .wd{background:var(--glass);color:var(--txt);border:1px solid var(--line)}
+  .srow{display:flex;align-items:center;gap:10px;padding:9px 15px;cursor:pointer}.srow:hover{background:var(--glass)}
+  .srow .nm{font-weight:700;font-size:12.5px}.srow .meta{color:var(--dimmer);font-size:10px;margin-top:1px}.srow .chg{margin-left:auto;font-size:12px}
+  button{font-family:inherit}
+  .overlay{position:fixed;inset:0;background:rgba(4,5,10,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100}.overlay.on{display:flex}
+  .tradebox{width:390px;max-width:92vw;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 40px 90px -30px #000;animation:pop .18s ease}
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .tbhead{display:flex;align-items:center;gap:11px;margin-bottom:16px}.tbhead .nm{font-weight:800;font-size:17px}.tbhead .x{margin-left:auto;color:var(--dim);font-size:22px;cursor:pointer;line-height:1}
+  .sidetog{display:flex;background:var(--glass);border:1px solid var(--line2);border-radius:12px;padding:4px;margin-bottom:14px}.sidetog div{flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:800;font-size:13px;color:var(--dim);cursor:pointer}
+  .sidetog .aL.on{background:var(--greensoft);color:var(--green)}.sidetog .aS.on{background:linear-gradient(180deg,#ff5c7a,#e8324f);color:#fff}
+  .tf{background:var(--glass);border:1px solid var(--line2);border-radius:12px;padding:12px 13px;margin-bottom:12px}.tf .lab{color:var(--dim);font-size:11px;margin-bottom:3px}.tf .val{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .tchips{display:flex;gap:6px;margin-top:9px}.tchips span{font-size:11px;color:var(--dim);background:var(--glass);border:1px solid var(--line2);border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer}.tchips span.on{color:#0a0b0f;background:#fff;border-color:transparent}
+  .levrow{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin:6px 2px 4px}.levrow b{color:var(--txt)}
+  input[type=range]{width:100%;accent-color:var(--violet);margin-bottom:12px}
+  .kv{display:flex;justify-content:space-between;font-size:12px;padding:4px 2px;color:var(--dim)}.kv b{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums}.kv .liq{color:var(--red)}
+  .confirm{width:100%;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;margin-top:12px;color:#fff}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .dstat{background:var(--glass);border:1px solid var(--line2);border-radius:10px;padding:9px 11px}
+  .dstat .l{color:var(--dim);font-size:10.5px}.dstat .v{font-weight:800;font-size:14px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .dlink{display:block;text-align:center;color:var(--violet);font-size:12.5px;font-weight:700;text-decoration:none;padding:10px;border:1px solid rgba(123,108,255,.3);border-radius:10px;background:var(--violetsoft)}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#12141b;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-weight:700;font-size:13px;opacity:0;transition:.32s;z-index:200;display:flex;gap:10px;align-items:center;box-shadow:0 20px 50px -20px #000}.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}.toast .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">🔒 app.<b>allperps</b>.xyz/discover</div></div>
+    <div class="nav">
+      <div class="logo">All <span class="z">Perps</span></div>
+      <div class="navlinks"><a class="on">Discover</a><a>Trade</a><a>Portfolio</a></div>
+      <div class="navsearch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5e6276" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="search" placeholder="Search any Solana coin or paste a mint"></div>
+      <div class="navright"><span class="bal">Balance <b id="bal">$1,240</b></span><button class="deposit">Deposit</button><div class="pfp"><i></i></div></div>
+    </div>
+    <div class="page">
+      <div id="discoverView">
+      <div class="heroband" id="hero"></div>
+      <div class="toolbar">
+        <div class="filters" id="filters"><div class="on" data-f="all">Trending</div><div data-f="hot">Hot</div><div data-f="new">New</div><div data-f="movers">Movers</div><div data-f="picks">Liquid</div></div>
+        <div class="status" id="status"><span class="live"><span class="d"></span>LIVE</span> <span id="count"></span></div>
+      </div>
+      <div class="grid">
+        <div class="panel">
+          <table><thead><tr>
+            <th data-sort="sym">Market</th>
+            <th class="r" data-sort="price">Price</th>
+            <th class="r" data-sort="chg">24h <span class="ar" id="arChg">▾</span></th>
+            <th class="r" data-sort="vol">Volume <span class="ar" id="arVol">▾</span></th>
+            <th class="r">Heat</th><th class="r">Trend</th><th class="r">Trade</th>
+          </tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Loading live Solana markets…</td></tr></tbody></table>
+          <div class="empty" id="empty" style="display:none">No markets match that search.</div>
+        </div>
+        <div class="side">
+          <div class="balcard"><div class="lab">Available to trade</div><div class="big" id="bal2">$1,240.00</div><div class="row2"><button class="dep">Deposit</button><button class="wd">Withdraw</button></div></div>
+          <div class="panel"><div class="ph"><h3>Top gainers</h3><span class="sub">24h</span></div><div id="gainlist"></div></div>
+          <div class="panel"><div class="ph"><h3>Most liquid</h3><span class="sub">deepest markets</span></div><div id="picklist"></div></div>
+        </div>
+      </div>
+      <div style="color:var(--dimmer);font-size:11px;margin-top:14px">Live prices, 24h change and volume from DexScreener. Sparklines are indicative of 24h direction. Trading is a prototype, no real orders are placed.</div>
+      </div><!-- /discoverView -->
+
+      <div id="portfolioView" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px">
+          <div><h1 style="font-size:26px;font-weight:800;letter-spacing:-.6px">Portfolio</h1><div style="color:var(--dim);font-size:13px;margin-top:4px">Your open positions with live PnL off real prices. Prototype, no real funds.</div></div>
+          <div class="status" id="pfSummary"></div>
+        </div>
+        <div class="panel">
+          <table><thead><tr><th>Market</th><th class="r">Side</th><th class="r">Size</th><th class="r">Entry</th><th class="r">Mark</th><th class="r">Liq.</th><th class="r">PnL</th><th class="r">Close</th></tr></thead><tbody id="pfRows"></tbody></table>
+          <div class="empty" id="pfEmpty">No open positions yet. Go to Discover and Short something.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov"><div class="tradebox">
+    <div class="tbhead"><div class="tic" id="tbIc" style="width:34px;height:34px;font-size:13px">M</div><div class="nm" id="tbNm">TOKEN</div><div class="x" id="tbX">×</div></div>
+    <div class="sidetog"><div class="aL" data-side="Long">Long</div><div class="aS" data-side="Short">Short</div></div>
+    <div class="tf"><div class="lab">Size (USDC)</div><div class="val" id="tbSize">$250</div><div class="tchips"><span data-s="50">50</span><span data-s="100">100</span><span class="on" data-s="250">250</span><span data-s="500">500</span></div></div>
+    <div class="levrow"><span>Leverage</span><b id="tbLevV">3.5x</b></div>
+    <input type="range" id="tbLev" min="1" max="10" step="0.5" value="3.5">
+    <div class="kv"><span>Entry (live)</span><b id="tbEntry">$0.00</b></div>
+    <div class="kv"><span>Liquidation</span><b class="liq" id="tbLiq">$0.00</b></div>
+    <div class="kv"><span>Max loss</span><b id="tbLoss">$250 · isolated</b></div>
+    <button class="confirm" id="tbGo">Short · 3.5x</button>
+  </div></div>
+
+  <div class="overlay" id="dov"><div class="tradebox" style="width:440px">
+    <div class="tbhead"><div class="tic" id="dIc" style="width:38px;height:38px;font-size:15px">M</div><div><div class="nm" id="dNm"></div><div id="dFull" style="color:var(--dim);font-size:12px"></div></div><div class="x" id="dX">×</div></div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:12px"><div id="dPrice" style="font-size:27px;font-weight:800;font-variant-numeric:tabular-nums"></div><div id="dChg" class="chg" style="font-size:14px"></div></div>
+    <div id="dChart" style="height:70px;margin-bottom:14px"></div>
+    <div class="dgrid" id="dGrid"></div>
+    <div style="display:flex;gap:9px;margin-top:4px">
+      <button class="confirm" id="dShort" style="margin-top:0;background:linear-gradient(180deg,#ff5c7a,#e8324f)">Short</button>
+      <button class="confirm" id="dLong" style="margin-top:0;background:linear-gradient(180deg,#2fe090,#12b56b)">Long</button>
+    </div>
+  </div></div>
+
+  <div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
+
+<script>
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const G=(a,b)=>`radial-gradient(circle at 30% 25%,${a},${b})`;
+  const PAL=[['#ffe08a','#f7b733'],['#a9b0ff','#6c78e8'],['#ffb08a','#f77433'],['#ffd08a','#f7a733'],['#7cf0c0','#25c07a'],['#f3a4e8','#d24fc0'],['#8affc0','#25e08b'],['#c0b3ff','#8b7dff'],['#8ad4ff','#3d9bf7'],['#ff9bb0','#ff5470']];
+  // curated real Solana tokens (mint addresses). Wrong/dead ones just drop out.
+  const TOKENS=[
+    {mint:'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm',pick:true},   // WIF
+    {mint:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',pick:true},   // BONK
+    {mint:'2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv',pick:false},  // PENGU
+    {mint:'7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr',pick:false},  // POPCAT
+    {mint:'MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5',pick:false},   // MEW
+    {mint:'9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump',pick:true},   // FARTCOIN
+    {mint:'ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY',pick:false},  // MOODENG
+    {mint:'63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9',pick:false},  // GIGA
+    {mint:'5mbK36SZ7J19An8jFochhQS4of8g6BwUjbeCSxBSoWdp',pick:false},  // MICHI
+    {mint:'CATSjEZ3XoyKZTvvPXQvzoLZFpPCJZ2AtZ9NDb2X1c2k',pick:false},  // (drops if invalid)
+  ];
+  const FALLBACK=[
+    {sym:'WIF',price:1.55,chg:-3.1,vol:22.7e6,liq:9.2e6,pick:true},{sym:'BONK',price:.000021,chg:6.4,vol:40.1e6,liq:12.4e6,pick:true},
+    {sym:'PENGU',price:.0612,chg:11.2,vol:31e6,liq:4.8e6},{sym:'POPCAT',price:1.24,chg:5.2,vol:14.8e6,liq:3.2e6},
+    {sym:'FARTCOIN',price:.98,chg:8.1,vol:18.4e6,liq:6.1e6,pick:true},{sym:'MOODENG',price:.21,chg:14.0,vol:9.1e6,liq:2.1e6}
+  ];
+  let M=[],curated=[],filter='all',sortKey='vol',sortDir=-1,query='',usingFallback=false,searchMode=false,searchTimer=null;
+
+  const fp=p=>p>=1?('$'+p.toFixed(2)):p>=.01?('$'+p.toFixed(4)):('$'+p.toPrecision(3));
+  const fchg=c=>(c>=0?'+':'')+c.toFixed(1)+'%';
+  const fM=d=>d>=1e6?('$'+(d/1e6).toFixed(1)+'M'):d>=1e3?('$'+(d/1e3).toFixed(0)+'k'):('$'+d.toFixed(0));
+  function spark(chg,seed){let up=chg>=0,y=up?24:8,pts=[];let r=seed*9301%233;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280;};for(let i=0;i<=8;i++){y+=(up?-1:1)*(rnd()*3+(Math.abs(chg)>30?2:1));y=Math.max(3,Math.min(26,y+(rnd()-.5)*3));pts.push(i*11+','+y.toFixed(0));}return `<svg viewBox="0 0 88 30" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="${up?'#25e08b':'#ff4d6d'}" stroke-width="1.8"/></svg>`;}
+
+  function mapPairs(pairs){
+    const best={};
+    pairs.forEach(p=>{if(p.chainId!=='solana'||!p.priceUsd)return;const a=p.baseToken.address;if(!best[a]||(p.liquidity?.usd||0)>(best[a].liquidity?.usd||0))best[a]=p;});
+    return Object.values(best).map((p,i)=>{const pc=p.priceChange||{},tx=(p.txns&&p.txns.h24)||{};return {
+      sym:p.baseToken.symbol,name:p.baseToken.name,mint:p.baseToken.address,c:PAL[i%PAL.length],pick:false,
+      price:parseFloat(p.priceUsd),chg:parseFloat(pc.h24??0),chg1:parseFloat(pc.h1??0),chg6:parseFloat(pc.h6??0),
+      vol:p.volume?.h24||0,liq:p.liquidity?.usd||0,mc:p.marketCap||p.fdv||0,fdv:p.fdv||0,
+      buys:tx.buys||0,sells:tx.sells||0,created:p.pairCreatedAt||0,tags:[]};});
+  }
+  function applyTags(list){const now=Date.now();list.forEach(t=>{t.tags=[];if(t.created&&now-t.created<45*864e5)t.tags.push('new');});[...list].sort((a,b)=>b.vol-a.vol).slice(0,3).forEach(t=>t.tags.push('hot'));return list;}
+  async function fetchData(){
+    try{
+      // dynamic trending Solana tokens from DexScreener boosts, plus blue-chip seeds for depth
+      let boost=[];
+      try{const br=await fetch('https://api.dexscreener.com/token-boosts/top/v1');const bj=await br.json();boost=(bj||[]).filter(x=>x.chainId==='solana').map(x=>x.tokenAddress);}catch(_){}
+      const mints=[...new Set([...boost,...TOKENS.map(t=>t.mint)])].slice(0,30);
+      const res=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+mints.join(','));
+      const j=await res.json();
+      let out=mapPairs(j.pairs||[]).filter(t=>t.liq>25000);
+      if(out.length<5)throw new Error('thin');
+      out.sort((a,b)=>b.vol-a.vol);out=out.slice(0,16);
+      [...out].sort((a,b)=>b.liq-a.liq).slice(0,3).forEach(t=>t.pick=true);
+      applyTags(out);curated=out;usingFallback=false;
+    }catch(e){
+      if(!curated.length){curated=FALLBACK.map((t,i)=>({...t,c:PAL[i%PAL.length],chg1:0,chg6:0,mc:0,fdv:0,buys:0,sells:0,tags:i<3?['hot']:[]}));usingFallback=true;}
+    }
+    if(searchMode)return;
+    M=curated;render();updateStatus();
+  }
+  async function runSearch(){
+    try{
+      const res=await fetch('https://api.dexscreener.com/latest/dex/search?q='+encodeURIComponent(query));
+      const j=await res.json();
+      let r=mapPairs(j.pairs||[]).filter(t=>t.liq>1000);
+      r.sort((a,b)=>b.liq-a.liq);r=r.slice(0,40);
+      applyTags(r);searchMode=true;M=r;render();
+      $('#status').innerHTML=r.length?('<span style="color:var(--dim)">'+r.length+' Solana markets for "'+query+'"</span>'):('<span style="color:var(--dimmer)">No Solana markets for "'+query+'"</span>');
+    }catch(e){}
+  }
+  function updateStatus(){
+    const s=$('#status');
+    if(usingFallback){s.innerHTML='<span style="color:var(--dimmer)">● sample data (feed unreachable)</span> <span id="count">'+M.length+' markets</span>';}
+    else{s.innerHTML='<span class="live"><span class="d"></span>LIVE</span> <span id="count">'+M.length+' trending markets</span>';}
+  }
+
+  function pass(t){
+    if(filter==='hot')return t.tags.includes('hot');
+    if(filter==='new')return t.tags.includes('new');
+    if(filter==='movers')return Math.abs(t.chg)>=10;
+    if(filter==='picks')return t.pick;
+    return true;
+  }
+  function sideRow(t,meta){return `<div class="srow" data-t="${t.sym}" data-p="${t.price}" data-m="${t.mint}"><div class="tic" style="width:28px;height:28px;font-size:11px;background:${G(t.c[0],t.c[1])}">${t.sym[0]}</div><div><div class="nm">${t.sym}</div><div class="meta">${meta}</div></div><div class="chg ${t.chg>=0?'pos':'neg'}">${fchg(t.chg)}</div></div>`;}
+
+  function render(){
+    if(!M.length)return;
+    M.forEach(t=>{if(t.mint&&t.price)priceCache[t.mint]=t.price;});
+    const top=[...M].sort((a,b)=>b.chg-a.chg)[0];
+    const tc=top.chg>=0?'pos':'neg';
+    $('#hero').innerHTML=`<div style="display:flex;align-items:center">
+      <div><span class="hb-badge">${top.chg>=0?'Running hot · short the pump?':'Bleeding · bounce play?'}</span>
+      <div class="hb-main"><div class="tic" style="width:44px;height:44px;font-size:17px;background:${G(top.c[0],top.c[1])}">${top.sym[0]}</div>
+      <div><div class="hb-nm">${top.sym}</div><div class="hb-sub">${fp(top.price)} · ${fM(top.liq)} liq · ${fM(top.vol)} 24h vol</div></div></div></div>
+      <div class="hb-right"><div class="hb-chart">${spark(top.chg,7).replace('viewBox="0 0 88 30"','viewBox="0 0 220 56"').replace('stroke-width="1.8"','stroke-width="2.2"')}</div>
+      <div class="hb-chg ${tc}">${fchg(top.chg)}<small>24h</small></div>
+      <div class="hb-btns"><button class="b-short" data-t="${top.sym}" data-p="${top.price}" data-m="${top.mint}" data-side="Short">Short</button><button class="b-long" data-t="${top.sym}" data-p="${top.price}" data-m="${top.mint}" data-side="Long">Long</button></div></div></div>`;
+
+    let list=M.filter(pass).sort((a,b)=>{let av=a[sortKey],bv=b[sortKey];if(sortKey==='sym')return sortDir*a.sym.localeCompare(b.sym);return sortDir*(av-bv);});
+    $('#count')&&($('#count').textContent=list.length+(usingFallback?' markets':' trending markets'));
+    $('#empty').style.display=list.length?'none':'block';
+    $('#rows').innerHTML=list.map(t=>{
+      const heat=Math.min(100,Math.abs(t.chg)*2.4);
+      const tag=t.tags.includes('hot')?'<span class="tag hot">HOT</span>':t.tags.includes('new')?'<span class="tag new">NEW</span>':'';
+      return `<tr data-t="${t.sym}" data-p="${t.price}" data-m="${t.mint}">
+        <td><div class="mkt"><div class="tic" style="width:32px;height:32px;font-size:12px;background:${G(t.c[0],t.c[1])}">${t.sym[0]}</div><div><div class="nm">${t.sym}${tag}</div><div class="oi">${fM(t.liq)} liq</div></div></div></td>
+        <td class="num">${fp(t.price)}</td>
+        <td class="num"><span class="chg ${t.chg>=0?'pos':'neg'}">${fchg(t.chg)}</span></td>
+        <td class="num">${fM(t.vol)}</td>
+        <td class="num"><span class="heat"><i style="width:${heat}%"></i></span></td>
+        <td>${spark(t.chg,t.sym.length+Math.round(Math.abs(t.chg)))}</td>
+        <td><div class="tactions"><button class="act l" data-t="${t.sym}" data-p="${t.price}" data-m="${t.mint}" data-side="Long">Long</button><button class="act s" data-t="${t.sym}" data-p="${t.price}" data-m="${t.mint}" data-side="Short">Short</button></div></td>
+      </tr>`;}).join('');
+    $('#gainlist').innerHTML=[...M].sort((a,b)=>b.chg-a.chg).slice(0,3).map(t=>sideRow(t,'24h gain')).join('');
+    $('#picklist').innerHTML=M.filter(t=>t.pick).map(t=>sideRow(t,'deep liquidity')).join('');
+    $('#arChg').style.opacity=sortKey==='chg'?1:.4;$('#arVol').style.opacity=sortKey==='vol'?1:.4;
+  }
+
+  $('#filters').addEventListener('click',e=>{const d=e.target.closest('[data-f]');if(!d)return;$$('#filters div').forEach(x=>x.classList.remove('on'));d.classList.add('on');filter=d.dataset.f;render();});
+  $$('thead th[data-sort]').forEach(th=>th.onclick=()=>{const k=th.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=k==='sym'?1:-1;}render();});
+  $('#search').addEventListener('input',e=>{
+    query=e.target.value.trim();clearTimeout(searchTimer);
+    if(query.length<2){searchMode=false;M=curated;render();updateStatus();return;}
+    $('#status').innerHTML='<span style="color:var(--dimmer)">searching Solana…</span>';
+    searchTimer=setTimeout(runSearch,350);
+  });
+  $$('.navlinks a').forEach(a=>a.onclick=()=>{$$('.navlinks a').forEach(x=>x.classList.remove('on'));a.classList.add('on');const pf=a.textContent.trim()==='Portfolio';$('#discoverView').style.display=pf?'none':'';$('#portfolioView').style.display=pf?'':'none';if(pf){renderPositions();refreshPositionPrices();}});
+
+  // coin detail popup
+  const dov=$('#dov');
+  function openDetail(sym){
+    const t=M.find(x=>x.sym===sym);if(!t)return;
+    $('#dIc').textContent=t.sym[0];$('#dIc').style.background=G(t.c[0],t.c[1]);
+    $('#dNm').textContent=t.sym;$('#dFull').textContent=t.name||t.sym;
+    $('#dPrice').textContent=fp(t.price);
+    const dc=$('#dChg');dc.textContent=fchg(t.chg)+' · 24h';dc.className='chg '+(t.chg>=0?'pos':'neg');
+    $('#dChart').innerHTML=spark(t.chg,9).replace('viewBox="0 0 88 30"','viewBox="0 0 400 70"').replace('stroke-width="1.8"','stroke-width="2.4"');
+    const st=(l,v,cls)=>`<div class="dstat"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div></div>`;
+    $('#dGrid').innerHTML=
+      st('1h change',fchg(t.chg1||0),(t.chg1||0)>=0?'pos':'neg')+st('6h change',fchg(t.chg6||0),(t.chg6||0)>=0?'pos':'neg')+
+      st('24h volume',fM(t.vol))+st('Liquidity',fM(t.liq))+
+      st('Market cap',t.mc?fM(t.mc):'—')+st('FDV',t.fdv?fM(t.fdv):'—')+
+      st('Buys 24h',(t.buys||0).toLocaleString(),'pos')+st('Sells 24h',(t.sells||0).toLocaleString(),'neg');
+    $('#dShort').onclick=()=>{dov.classList.remove('on');openTrade(t.sym,t.price,'Short',t.mint);};
+    $('#dLong').onclick=()=>{dov.classList.remove('on');openTrade(t.sym,t.price,'Long',t.mint);};
+    dov.classList.add('on');
+  }
+  $('#dX').onclick=()=>dov.classList.remove('on');
+  dov.addEventListener('click',e=>{if(e.target===dov)dov.classList.remove('on');});
+
+  const ov=$('#ov');let side='Short',price=1,token='TOKEN',size=250,lev=3.5,curMint='';
+  function recalc(){$('#tbLevV').textContent=lev+'x';$('#tbSize').textContent='$'+size;$('#tbEntry').textContent=fp(price);
+    const liq=side==='Short'?price*(1+.9/lev):price*(1-.9/lev);$('#tbLiq').textContent=fp(liq);$('#tbLoss').textContent='$'+size+' · isolated';
+    const go=$('#tbGo');go.textContent=side+' '+token+' · '+lev+'x';go.style.background=side==='Short'?'linear-gradient(180deg,#ff5c7a,#e8324f)':'linear-gradient(180deg,#2fe090,#12b56b)';
+    $$('.sidetog div').forEach(d=>d.classList.toggle('on',d.dataset.side===side));}
+  function openTrade(tk,pr,sd,mint){token=tk;price=+pr;side=sd;curMint=mint||'';size=250;lev=3.5;$('#tbNm').textContent=tk;$('#tbIc').textContent=tk[0];$('#tbLev').value=3.5;$$('.tchips span').forEach(x=>x.classList.toggle('on',x.dataset.s==='250'));recalc();ov.classList.add('on');}
+  document.body.addEventListener('click',e=>{
+    const b=e.target.closest('[data-side]');
+    if(b&&b.dataset.t){e.stopPropagation();dov.classList.remove('on');openTrade(b.dataset.t,b.dataset.p,b.dataset.side,b.dataset.m);return;}
+    const row=e.target.closest('tr[data-t], .srow[data-t]');if(row)openDetail(row.dataset.t);
+  });
+  $('#tbX').onclick=()=>ov.classList.remove('on');ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+  $$('.sidetog div').forEach(d=>d.onclick=()=>{side=d.dataset.side;recalc();});
+  $$('.tchips span').forEach(s=>s.onclick=()=>{size=+s.dataset.s;$$('.tchips span').forEach(x=>x.classList.toggle('on',x===s));recalc();});
+  $('#tbLev').oninput=e=>{lev=+e.target.value;recalc();};
+  $('#tbGo').onclick=()=>{ov.classList.remove('on');
+    positions.push({id:''+Date.now()+Math.floor(Math.random()*1e4),sym:token,mint:curMint,side,size,lev,entry:price,ts:Date.now()});
+    if(curMint)priceCache[curMint]=price;
+    balance=Math.max(0,balance-size);persist();updateBal();
+    toast((side==='Short'?'Shorted ':'Longed ')+token+' · $'+size+' at '+lev+'x',side==='Short'?'#ff4d6d':'#25e08b');
+    renderPositions();};
+
+  // ===== positions / portfolio =====
+  let positions=JSON.parse(localStorage.getItem('ap_pos')||'[]');
+  let balance=+(localStorage.getItem('ap_bal')||1240);
+  let priceCache={};
+  function persist(){localStorage.setItem('ap_pos',JSON.stringify(positions));localStorage.setItem('ap_bal',balance);}
+  function updateBal(){$('#bal').textContent='$'+Math.round(balance).toLocaleString();$('#bal2').textContent='$'+balance.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function toast(msg,color){const t=$('#toast');$('#toastMsg').textContent=msg;t.querySelector('.dot').style.background=color||'#25e08b';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600);}
+  function pnlOf(p){const mark=priceCache[p.mint]||p.entry;const pct=(mark-p.entry)/p.entry;const pnl=(p.side==='Long'?1:-1)*p.size*p.lev*pct;const rpct=(p.side==='Long'?1:-1)*pct*p.lev*100;return {mark,pnl,rpct};}
+  function liqOf(p){return p.side==='Short'?p.entry*(1+.9/p.lev):p.entry*(1-.9/p.lev);}
+  function renderPositions(){
+    const tb=$('#pfRows');if(!tb)return;
+    $('#pfEmpty').style.display=positions.length?'none':'block';
+    let tot=0;
+    tb.innerHTML=positions.map(p=>{const r=pnlOf(p);tot+=r.pnl;const cl=r.pnl>=0?'pos':'neg';
+      return `<tr>
+        <td><div class="mkt"><div class="tic" style="width:30px;height:30px;font-size:12px;background:${G('#8b7dff','#25e08b')}">${p.sym[0]}</div><div class="nm">${p.sym}</div></div></td>
+        <td class="num"><span class="${p.side==='Short'?'neg':'pos'}">${p.side} ${p.lev}x</span></td>
+        <td class="num">$${p.size}</td>
+        <td class="num">${fp(p.entry)}</td>
+        <td class="num">${fp(r.mark)}</td>
+        <td class="num" style="color:var(--red)">${fp(liqOf(p))}</td>
+        <td class="num"><span class="${cl}">${r.pnl>=0?'+':''}$${r.pnl.toFixed(2)} (${r.rpct>=0?'+':''}${r.rpct.toFixed(0)}%)</span></td>
+        <td class="num"><button class="act s" data-close="${p.id}">Close</button></td>
+      </tr>`;}).join('');
+    const cl=tot>=0?'pos':'neg';
+    $('#pfSummary').innerHTML=positions.length?('Open PnL <b class="'+cl+'" style="font-variant-numeric:tabular-nums">'+(tot>=0?'+':'')+'$'+tot.toFixed(2)+'</b> · '+positions.length+' position'+(positions.length!=1?'s':'')):'';
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b)return;const p=positions.find(x=>x.id===b.dataset.close);if(!p)return;const r=pnlOf(p);balance+=p.size+r.pnl;positions=positions.filter(x=>x.id!==p.id);persist();updateBal();renderPositions();toast('Closed '+p.sym+' · '+(r.pnl>=0?'+':'')+'$'+r.pnl.toFixed(2),r.pnl>=0?'#25e08b':'#ff4d6d');});
+  async function refreshPositionPrices(){
+    const mints=[...new Set(positions.map(p=>p.mint).filter(Boolean))];if(!mints.length)return;
+    try{const rr=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+mints.slice(0,30).join(','));const j=await rr.json();
+      const best={};(j.pairs||[]).forEach(p=>{if(p.chainId!=='solana'||!p.priceUsd)return;const a=p.baseToken.address;if(!best[a]||(p.liquidity?.usd||0)>(best[a].liquidity?.usd||0))best[a]=p;});
+      Object.values(best).forEach(p=>priceCache[p.baseToken.address]=parseFloat(p.priceUsd));
+      if($('#portfolioView')&&$('#portfolioView').style.display!=='none')renderPositions();
+    }catch(e){}
+  }
+  updateBal();renderPositions();
+  fetchData();
+  setInterval(()=>{fetchData();refreshPositionPrices();},15000);
+</script>
+</body>
+</html>
